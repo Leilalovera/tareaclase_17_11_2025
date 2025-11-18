@@ -1,0 +1,313 @@
+/* Reset y configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 550px;
+    width: 100%;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border-top: 8px solid #4ECDC4;
+    animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Título principal */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 2em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Sección de introducción */
+.intro {
+    background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border-left: 5px solid #4ECDC4;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.intro h2 {
+    color: #00796b;
+    font-size: 1.3em;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: #004d40;
+    line-height: 1.7;
+    font-size: 0.95em;
+}
+
+/* Línea de banderas decorativas */
+.flags {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.flag {
+    width: 50px;
+    height: 35px;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.flag:hover {
+    transform: scale(1.15);
+    cursor: pointer;
+}
+
+/* Bandera de Paraguay (PYG) */
+.flag.py {
+    background: linear-gradient(to bottom, 
+        #0038a8 33%, 
+        #ffffff 33%, 
+        #ffffff 66%, 
+        #d52b1e 66%
+    );
+}
+
+/* Bandera de Argentina (ARS) */
+.flag.ar {
+    background: linear-gradient(to bottom, 
+        #74acdf 33%, 
+        #ffffff 33%, 
+        #ffffff 66%, 
+        #74acdf 66%
+    );
+    position: relative;
+}
+
+.flag.ar::after {
+    content: "☀️";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+}
+
+/* Bandera de Brasil (BRL) */
+.flag.br {
+    background: #009c3b;
+    position: relative;
+}
+
+.flag.br::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 32px;
+    height: 22px;
+    background: #ffdf00;
+    border-radius: 3px;
+}
+
+.flag.br::after {
+    content: "🔵";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    z-index: 1;
+}
+
+/* Grupo de input */
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: #34495e;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.05em;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 3px solid #b2ebf2;
+    border-radius: 10px;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+input:focus {
+    border-color: #4ECDC4;
+    background: #e0f7fa;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.2);
+    transform: scale(1.02);
+}
+
+input:hover {
+    border-color: #80deea;
+}
+
+/* Botón de conversión */
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(78, 205, 196, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #44A08D 0%, #3d8b7a 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(78, 205, 196, 0.5);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(78, 205, 196, 0.3);
+}
+
+/* Área de resultados */
+#resultado {
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-left: 6px solid #4caf50;
+    border-radius: 12px;
+    font-size: 1.1em;
+    color: #1b5e20;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: none;
+    animation: slideDown 0.4s ease;
+}
+
+#resultado.show {
+    display: block;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#resultado p {
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+#resultado ul {
+    list-style: none;
+    padding: 0;
+}
+
+#resultado li {
+    padding: 12px;
+    margin: 10px 0;
+    background: #ffffff;
+    border-radius: 8px;
+    border-left: 4px solid #4ECDC4;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+#resultado li:hover {
+    transform: translateX(5px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+#resultado strong {
+    color: #00796b;
+}
+
+/* Mensaje de error */
+#resultado.error {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    border-left-color: #f44336;
+    color: #c62828;
+}
+
+/* Footer */
+footer {
+    margin-top: 30px;
+    text-align: center;
+    color: white;
+    font-size: 0.95em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+footer strong {
+    color: #4ECDC4;
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 1.6em;
+    }
+
+    .intro h2 {
+        font-size: 1.1em;
+    }
+
+    button {
+        font-size: 1em;
+    }
+}
